@@ -42,10 +42,11 @@
       answer: 3, wrong: [27, 0.33],
       explain: 'I = 9 ÷ 3 = 3 A' },
     { name: 'R4', ohms: 6, x: R, y: 190, o: 'v',
-      text: 'Resistor do ramo 3, entre a fonte V2 e o nó A. Qual é a corrente nele?',
-      data: ['Tensão em R4: V = V2 − VA = 12 − 9 = 3 V', 'R4 = 6 Ω'],
-      answer: 0.5, wrong: [18, 2],
-      explain: 'I = 3 ÷ 6 = 0,5 A' },
+      text: 'Resistor do ramo 3. Use a Lei de Kirchhoff das correntes no nó A: a soma das correntes que entram é igual à soma das que saem. Qual é a corrente em R4?',
+      data: ['Entra em A pelo ramo 1: I1 = 2,5 A', 'Sai de A pelo ramo 2: I3 = 3 A', 'Entra em A pelo ramo 3: I4 = ?'],
+      formula: 'Nó A:  I1 + I4 = I3  →  I4 = I3 − I1',
+      answer: 0.5, wrong: [5.5, 2],
+      explain: 'I4 = 3 − 2,5 = 0,5 A. Conferindo pela malha do ramo 3: V(R4) = 0,5 × 6 = 3 V = 12 V − 9 V.' },
   ];
 
   // ---------- Estado ----------
@@ -127,7 +128,7 @@
     $('qTitle').textContent = `Resistor ${r.name}`;
     $('qText').textContent = r.text;
     $('qData').innerHTML = r.data.map(d => `<span class="chip">${d}</span>`).join('');
-    $('qFormula').textContent = 'I = V ÷ R';
+    $('qFormula').textContent = r.formula || 'I = V ÷ R';
     $('feedback').textContent = ''; $('feedback').className = '';
     $('continueBtn').style.display = 'none';
 
@@ -167,7 +168,7 @@
         return;
       }
       fb.className = 'no';
-      fb.textContent = `✖ Errado! Você perdeu uma vida. Use I = V ÷ R e tente de novo.`;
+      fb.textContent = '✖ Errado! Você perdeu uma vida. Confira a fórmula acima e tente de novo.';
     }
     updateHud();
   }
@@ -187,9 +188,9 @@
     $('endTitle').textContent = win ? 'Circuito concluído!' : 'Curto-circuito!';
     $('endText').innerHTML = win
       ? `Você resolveu os 4 resistores em <b>${Math.floor(elapsed)} s</b> com <b>${lives}</b> vida(s) restante(s).`
-      : 'Suas vidas acabaram. Revise a fórmula <b>I = V ÷ R</b> e tente outra vez!';
+      : 'Suas vidas acabaram. Revise a Lei de Ohm (<b>I = V ÷ R</b>) e a Lei de Kirchhoff dos nós e tente outra vez!';
     $('endExtra').textContent = win
-      ? 'Repare na Lei de Kirchhoff no nó A: I1 + I4 = I3  →  2,5 A + 0,5 A = 3 A.'
+      ? 'Lei de Kirchhoff no nó A: I1 + I4 = I3  →  2,5 A + 0,5 A = 3 A.'
       : '';
     $('endScreen').classList.add('show');
   }
